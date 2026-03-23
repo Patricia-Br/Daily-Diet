@@ -1,7 +1,7 @@
 #nome, descrição, data/hora, e indicador se esta dentro a dieta
 
 class Meal:
-  def __init__(self, id, name, description, date_time, is_diet=True):
+  def __init__(self, id, name, description, date_time, is_diet=False):
     self.id = id
     self.name = name
     self.description = description
