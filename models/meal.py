@@ -1,18 +1,9 @@
-#nome, descrição, data/hora, e indicador se esta dentro a dieta
+from database import db
+from datetime import datetime, timezone
 
-class Meal:
-  def __init__(self, id, name, description, date_time, is_diet=False):
-    self.id = id
-    self.name = name
-    self.description = description
-    self.date_time = date_time
-    self.is_diet = is_diet
-  
-  def to_dict(self):
-    return {
-      "id": self.id,
-      "name": self.name,
-      "description": self.description,
-      "date_time": self.date_time,
-      "is_diet": self.is_diet
-    }
+class Meal(db.Model):
+  id = db.Column(db.Integer, primary_key=True)
+  name = db.Column(db.String(30), nullable=False, unique=False)
+  description = db.Column(db.String, nullable=False)
+  date_time = db.Column(db.DateTime, nullable=False, default=lambda: datetime.now(timezone.utc))
+  is_diet = db.Column(db.String, nullable=False)
